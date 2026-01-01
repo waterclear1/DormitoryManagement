@@ -1,0 +1,7 @@
+﻿namespace Dormitory.Domain.Entities {
+    public enum RoomStatus {
+        Available,
+        Rented,
+        Maintenance
+    }
+}

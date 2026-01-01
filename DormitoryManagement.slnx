@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Dormitory.Data/Dormitory.Data.csproj" />
+  <Project Path="Dormitory.Domain/Dormitory.Domain.csproj" />
+  <Project Path="Dormitory.Services/Dormitory.Services.csproj" />
+  <Project Path="Dormitory.WinForms/Dormitory.WinForms.csproj" />
+</Solution>
