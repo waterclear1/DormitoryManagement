@@ -9,6 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.22">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dormitory.Data\Dormitory.Data.csproj" />
     <ProjectReference Include="..\Dormitory.Domain\Dormitory.Domain.csproj" />
     <ProjectReference Include="..\Dormitory.Services\Dormitory.Services.csproj" />
   </ItemGroup>

@@ -1,17 +1,27 @@
+using Dormitory.Data;
+using Dormitory.Data.Repositories;
+using Dormitory.Services.Implementations;
+using Dormitory.Services.Interfaces;
+
 namespace Dormitory.WinForms
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+
+            // 1. Khởi tạo Context và UnitOfWork (DAL)
+            var context = new Dormitory.Data.DormContext();
+            var unitOfWork = new Dormitory.Data.Repositories.UnitOfWork(context);
+
+            // 2. Khởi tạo Service (BLL)
+            Dormitory.Services.Interfaces.IRoomService roomService =
+                new Dormitory.Services.Implementations.RoomService(unitOfWork);
+
+            // 3. Chạy FrmRoom thay vì Form1
+            Application.Run(new FrmRoom(roomService));
         }
     }
 }

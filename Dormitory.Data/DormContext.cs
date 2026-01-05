@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Dormitory.Domain.Entities;
 using Microsoft.Extensions.Logging;
-
+using System.Configuration;
 namespace Dormitory.Data
 {
     public class DormContext : DbContext
@@ -16,17 +16,13 @@ namespace Dormitory.Data
                    .AddConsole();
         });
 
-        protected override void OnConfiguring(DbContext
-            optionsBuilder)
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
-                // SQL Server example
-                optionsBuilder.UseLoggerFactory(MyLoggerFactory)
-                              .EnableSensitiveDataLogging()
-                              .UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=DormitoryDB;Trusted_Connection=True;");
-                // For MySQL, use Pomelo provider:
-                // optionsBuilder.UseMySql("server=localhost;database=DormDB;user=root;password=...", ServerVersion.AutoDetect(...));
+                // Đọc chuỗi kết nối từ App.config
+                var connString = ConfigurationManager.ConnectionStrings["DormitoryConnection"].ConnectionString;
+                optionsBuilder.UseSqlServer(connString);
             }
         }
 
