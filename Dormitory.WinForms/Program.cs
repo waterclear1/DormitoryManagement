@@ -7,21 +7,25 @@ namespace Dormitory.WinForms
 {
     internal static class Program
     {
+        /// <summary>
+        ///  The main entry point for the application.
+        /// </summary>
         [STAThread]
         static void Main()
         {
             ApplicationConfiguration.Initialize();
+            using (var context = new DormContext())
+            {
+                var unitOfWork = new UnitOfWork(context);
 
-            // 1. Khởi tạo Context và UnitOfWork (DAL)
-            var context = new Dormitory.Data.DormContext();
-            var unitOfWork = new Dormitory.Data.Repositories.UnitOfWork(context);
+                // Khởi tạo các Service
+                IRoomService roomService = new RoomService(unitOfWork);
+                IStudentService studentService = new StudentService(unitOfWork);
+                IContractService contractService = new ContractService(unitOfWork);
 
-            // 2. Khởi tạo Service (BLL)
-            Dormitory.Services.Interfaces.IRoomService roomService =
-                new Dormitory.Services.Implementations.RoomService(unitOfWork);
-
-            // 3. Chạy FrmRoom thay vì Form1
-            Application.Run(new FrmRoom(roomService));
+                // Chạy Form chính thay vì Form lẻ
+                Application.Run(new FrmMain(roomService, studentService, contractService));
+            }
         }
     }
 }

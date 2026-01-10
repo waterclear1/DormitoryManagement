@@ -10,4 +10,8 @@
     <Compile Include="RoomStatus enum" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Entities\" />
+  </ItemGroup>
+
 </Project>
