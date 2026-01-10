@@ -37,6 +37,16 @@ namespace Dormitory.WinForms
             frm.ShowDialog(); // Mở cửa sổ quản lý sinh viên
         }
 
+        private void btnContract_Click(object sender, EventArgs e)
+        {
+            // Mở Form lập hợp đồng và truyền các service cần thiết
+            var frm = new FrmContract(_contractService, _roomService, _studentService);
+            frm.ShowDialog();
+        }
 
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            // Bước 9: Sẽ thực hiện Form thống kê ở đây
+        }
     }
 }

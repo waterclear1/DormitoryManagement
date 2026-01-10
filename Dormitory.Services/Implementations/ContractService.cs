@@ -15,33 +15,28 @@ namespace Dormitory.Services.Implementations
 
         public async Task<string> CreateContractWithTransactionAsync(Contract contract)
         {
-            // Bắt đầu giao dịch từ Context của UnitOfWork
             using (var transaction = await _unitOfWork.Context.Database.BeginTransactionAsync())
             {
                 try
                 {
-                    // Bước 1: Kiểm tra phòng còn chỗ không
                     var room = await _unitOfWork.Rooms.GetByIdAsync(contract.RoomId);
                     if (room == null) return "Phòng không tồn tại!";
+
+                    // Kiểm tra dựa trên thuộc tính vừa thêm
                     if (room.CurrentCapacity >= room.Capacity) return "Phòng đã đầy!";
 
-                    // Bước 2: Thêm hợp đồng mới
                     await _unitOfWork.Contracts.InsertAsync(contract);
 
-                    // Bước 3: Cập nhật sĩ số phòng (Tăng lên 1)
+                    // Cập nhật sĩ số
                     room.CurrentCapacity++;
                     _unitOfWork.Rooms.Update(room);
 
-                    // Bước 4: Lưu tất cả vào DB
                     await _unitOfWork.SaveAsync();
-
-                    // Bước 5: Xác nhận thành công (Commit)
                     await transaction.CommitAsync();
                     return "Thành công";
                 }
                 catch (Exception ex)
                 {
-                    // Nếu có bất kỳ lỗi nào, hủy bỏ toàn bộ (Rollback)
                     await transaction.RollbackAsync();
                     return "Lỗi: " + ex.Message;
                 }
@@ -49,6 +44,9 @@ namespace Dormitory.Services.Implementations
         }
 
         public async Task<IEnumerable<Contract>> GetAllContractsAsync()
-            => await _unitOfWork.Contracts.GetAllAsync();
+        {
+            // Tối ưu: Lấy thêm dữ liệu Student và Room để hiển thị tên/số phòng
+            return await _unitOfWork.Contracts.GetAllAsync(includeProperties: "Student,Room");
+        }
     }
 }

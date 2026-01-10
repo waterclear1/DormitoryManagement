@@ -30,25 +30,49 @@
         {
             btnStudent = new Button();
             btnRoom = new Button();
+            btnContract = new Button();
+            btnReport = new Button();
             SuspendLayout();
             // 
             // btnStudent
             // 
-            btnStudent.Location = new Point(451, 149);
+            btnStudent.Location = new Point(429, 82);
             btnStudent.Name = "btnStudent";
             btnStudent.Size = new Size(225, 103);
             btnStudent.TabIndex = 0;
             btnStudent.Text = "Student";
             btnStudent.UseVisualStyleBackColor = true;
+            btnStudent.Click += btnStudent_Click;
             // 
             // btnRoom
             // 
-            btnRoom.Location = new Point(98, 149);
+            btnRoom.Location = new Point(124, 82);
             btnRoom.Name = "btnRoom";
             btnRoom.Size = new Size(215, 103);
             btnRoom.TabIndex = 0;
             btnRoom.Text = "Room";
             btnRoom.UseVisualStyleBackColor = true;
+            btnRoom.Click += btnRoom_Click;
+            // 
+            // btnContract
+            // 
+            btnContract.Location = new Point(124, 262);
+            btnContract.Name = "btnContract";
+            btnContract.Size = new Size(215, 103);
+            btnContract.TabIndex = 0;
+            btnContract.Text = "Contract";
+            btnContract.UseVisualStyleBackColor = true;
+            btnContract.Click += btnContract_Click;
+            // 
+            // btnReport
+            // 
+            btnReport.Location = new Point(429, 262);
+            btnReport.Name = "btnReport";
+            btnReport.Size = new Size(215, 103);
+            btnReport.TabIndex = 0;
+            btnReport.Text = "Report";
+            btnReport.UseVisualStyleBackColor = true;
+            btnReport.Click += btnReport_Click;
             // 
             // FrmMain
             // 
@@ -56,6 +80,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(btnRoom);
+            Controls.Add(btnReport);
+            Controls.Add(btnContract);
             Controls.Add(btnStudent);
             Name = "FrmMain";
             Text = "FrmMain";
@@ -66,5 +92,7 @@
 
         private Button btnStudent;
         private Button btnRoom;
+        private Button btnContract;
+        private Button btnReport;
     }
 }
