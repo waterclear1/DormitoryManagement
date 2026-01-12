@@ -46,7 +46,9 @@ namespace Dormitory.WinForms
 
         private void btnReport_Click(object sender, EventArgs e)
         {
-            // Bước 9: Sẽ thực hiện Form thống kê ở đây
+            // Khởi tạo FrmReport và truyền các service cần thiết
+            var frm = new FrmReport(_roomService, _studentService);
+            frm.ShowDialog();
         }
     }
 }

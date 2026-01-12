@@ -63,7 +63,7 @@ namespace Dormitory.WinForms
                 RoomId = (int)cboRoom.SelectedValue,
                 StartDate = dtpStartDate.Value,
                 EndDate = dtpEndDate.Value,
-                MonthlyFee = decimal.Parse(txtMonthlyFee.Text),
+                MonthlyFee = decimal.Parse(txtFee.Text),
                 Status = "Active"
             };
 
