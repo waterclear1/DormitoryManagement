@@ -50,8 +50,25 @@ namespace Dormitory.WinForms
 
         private async Task RefreshContractGrid()
         {
-            dgvContracts.DataSource = await _contractService.GetAllContractsAsync();
+            var contracts = await _contractService.GetAllContractsAsync();
+
+            // Sử dụng LINQ Select để chọn ra các trường muốn hiển thị
+            dgvContracts.DataSource = contracts.Select(c => new
+            {
+                ID = c.ContractId,
+                StudentName = c.Student?.FullName, // Chỉ lấy Tên sinh viên
+                RoomNumber = c.Room?.RoomNumber,   // Chỉ lấy Số phòng
+                StartDate = c.StartDate.ToShortDateString(),
+                EndDate = c.EndDate.ToShortDateString(),
+                Fee = c.MonthlyFee,
+                Status = c.Status
+            }).ToList();
+
+            // Tùy chỉnh tiêu đề cột (Optional)
+            dgvContracts.Columns["StudentName"].HeaderText = "Tên Sinh Viên";
+            dgvContracts.Columns["RoomNumber"].HeaderText = "Số Phòng";
         }
+        
 
         private async void btnCreate_Click(object sender, EventArgs e)
         {

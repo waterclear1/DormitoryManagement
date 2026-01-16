@@ -29,6 +29,7 @@ namespace Dormitory.Services.Implementations
 
                     // Cập nhật sĩ số
                     room.CurrentCapacity++;
+            
                     _unitOfWork.Rooms.Update(room);
 
                     await _unitOfWork.SaveAsync();

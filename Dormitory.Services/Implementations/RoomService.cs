@@ -21,8 +21,8 @@ namespace Dormitory.Services.Implementations
 
         public async Task AddRoomAsync(Room room)
         {
-            await _unitOfWork.Rooms.InsertAsync(room); // Thêm vào bộ nhớ đệm
-            await _unitOfWork.SaveAsync(); // Lưu thật sự vào Database
+            await _unitOfWork.Rooms.InsertAsync(room); // Gọi DAL thêm vào bộ nhớ đệm
+            await _unitOfWork.SaveAsync(); // Gọi DAL lưu vào Database
         }
 
         // PHẦN SỬA LỖI: Triển khai UpdateRoomAsync
